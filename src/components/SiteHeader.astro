@@ -1,0 +1,242 @@
+---
+const NAV = ['Menu', 'Reservations', 'Story', 'Visit', 'Contact'];
+---
+
+<header id="site-header">
+  <div class="inner">
+    <!-- Logo -->
+    <a href="/" class="logo-lockup" aria-label="Sa Rit Gol home">
+      <img src="/saritgol-horizontal-white.png" alt="Sa Rit Gol" class="logo-img" />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {NAV.map(n => (
+        <a href={`#${n.toLowerCase()}`} class="nav-link">{n}</a>
+      ))}
+      <a href="#reservations" class="reserve-btn">RESERVE</a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button id="drawer-open" class="hamburger" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div id="drawer-overlay" aria-hidden="true">
+  <div id="drawer-scrim"></div>
+  <nav id="nav-drawer" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a href="/" class="logo-lockup" aria-label="Sa Rit Gol home">
+        <img src="/saritgol-horizontal-white.png" alt="Sa Rit Gol" class="logo-img" />
+      </a>
+      <button id="drawer-close" aria-label="Close menu">✕</button>
+    </div>
+
+    {NAV.map(n => (
+      <a href={`#${n.toLowerCase()}`} class="drawer-link">{n}</a>
+    ))}
+
+    <a href="#reservations" class="drawer-reserve">RESERVE A TABLE</a>
+
+    <div class="drawer-info">
+      <div>166 Main St, Fort Lee NJ</div>
+      <div>(201) 944-1201</div>
+      <div style="margin-top:8px">Open daily 11AM – 10PM</div>
+    </div>
+  </nav>
+</div>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--soy);
+    color: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: all 0.25s ease;
+  }
+  header.scrolled {
+    background: rgba(58, 39, 32, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom-color: rgba(244, 234, 215, 0.08);
+  }
+
+  .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .logo-img {
+    height: 32px;
+    width: auto;
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .desktop-nav .nav-link {
+    color: var(--paper);
+  }
+
+  .reserve-btn {
+    margin-left: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--paper);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    transition: opacity 0.2s;
+  }
+  .reserve-btn:hover { opacity: 0.8; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--paper);
+  }
+
+  /* Drawer overlay */
+  #drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+  }
+  #drawer-overlay.open {
+    pointer-events: auto;
+  }
+
+  #drawer-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 20, 17, 0.5);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  #drawer-overlay.open #drawer-scrim {
+    opacity: 1;
+  }
+
+  #nav-drawer {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 82%;
+    max-width: 340px;
+    background: var(--soy);
+    color: var(--paper);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  #drawer-overlay.open #nav-drawer {
+    transform: translateX(0);
+  }
+
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  #drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+  }
+
+  .drawer-link {
+    padding: 18px 0;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(244, 234, 215, 0.1);
+    letter-spacing: -0.005em;
+  }
+  .drawer-reserve {
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: var(--gochu);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-align: center;
+  }
+  .drawer-info {
+    margin-top: auto;
+    padding-top: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(244, 234, 215, 0.6);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 767px) {
+    .inner { padding: 14px 18px; }
+    .desktop-nav { display: none; }
+    .hamburger { display: flex; }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const overlay = document.getElementById('drawer-overlay')!;
+  const openBtn = document.getElementById('drawer-open')!;
+  const closeBtn = document.getElementById('drawer-close')!;
+  const scrim = document.getElementById('drawer-scrim')!;
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  function openDrawer() { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+
+  overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+</script>

@@ -1,0 +1,118 @@
+---
+const columns = [
+  { h: 'Visit',  items: ['166 Main St', 'Fort Lee, NJ 07024', '(201) 944-1201'] },
+  { h: 'Hours',  items: ['Mon–Thu  11AM – 10PM', 'Fri–Sat  11AM – 10:30PM', 'Sunday  11AM – 9:30PM'] },
+  { h: 'Follow', items: ['Instagram', 'Google Reviews', 'Yelp'] },
+];
+---
+
+<footer>
+  <div class="inner">
+    <div class="grid">
+      <!-- Brand column -->
+      <div class="brand-col">
+        <a href="/" class="logo-lockup" aria-label="Sa Rit Gol home">
+          <img src="/saritgol-horizontal-white.png" alt="Sa Rit Gol" class="logo-img" />
+        </a>
+        <p class="tagline">
+          Korean comfort food in the heart of Fort Lee. Hot pots, soups, rice bowls, and house favorites — served with care.
+        </p>
+      </div>
+
+      <!-- Info columns -->
+      {columns.map(col => (
+        <div class="col">
+          <div class="col-header">{col.h}</div>
+          {col.items.map(item => (
+            <div class="col-item">{item}</div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="bottom">
+      <span>© 2026 SA RIT GOL · 싸릿골</span>
+      <span>FORT LEE · KOREAN RESTAURANT · SINCE 1998</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--soy);
+    color: var(--paper);
+    padding: 72px 56px 36px;
+    border-top: 1px solid rgba(244, 234, 215, 0.08);
+  }
+  .inner { max-width: 1280px; margin: 0 auto; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(244, 234, 215, 0.1);
+  }
+
+  .logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+  .logo-img {
+    height: 34px;
+    width: auto;
+  }
+  .tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(244, 234, 215, 0.65);
+    max-width: 320px;
+    margin: 0;
+  }
+
+  .col-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--sesame);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .col-item {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(244, 234, 215, 0.85);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: rgba(244, 234, 215, 0.5);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 767px) {
+    footer { padding: 40px 24px 28px; }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+    }
+    .col { display: none; }
+    .bottom {
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+  }
+</style>

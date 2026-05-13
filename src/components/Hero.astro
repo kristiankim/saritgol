@@ -1,0 +1,258 @@
+---
+const HERO_PHOTO_ALT = 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1400&q=85';
+---
+
+<section class="hero">
+  <!-- Background image -->
+  <div class="hero-bg" style={`background-image: url(${HERO_PHOTO_ALT})`}></div>
+
+  <!-- Gradient overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Mountain watermark -->
+  <div class="hero-watermark" aria-hidden="true">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="none" style="width:100%;height:100%;opacity:0.15" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 280 L 120 240 L 220 200 L 320 230 L 420 150 L 520 200 L 620 90 L 740 170 L 840 130 L 960 210 L 1080 170 L 1200 230 L 1200 320 L 0 320 Z" fill="#C08A3B"/>
+      <path d="M0 290 L 100 260 L 240 240 L 360 270 L 480 220 L 600 250 L 720 220 L 840 260 L 980 240 L 1100 270 L 1200 250 L 1200 320 L 0 320 Z" fill="#C08A3B" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow">FORT LEE KOREAN RESTAURANT</p>
+      <div class="ko-wordmark">싸릿골</div>
+      <h1>Sa Rit Gol</h1>
+      <p class="hero-body">
+        Authentic Korean soups, hot pots, and house favorites in the heart of Fort Lee.
+      </p>
+      <div class="hero-ctas">
+        <a href="#reservations" class="btn-primary">RESERVE A TABLE</a>
+        <a href="#menu" class="btn-secondary">VIEW MENU</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile hero variant: text + photo band below -->
+<section class="hero-mobile">
+  <div class="hero-mobile-watermark" aria-hidden="true">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="none" style="width:100%;height:100%;opacity:0.12" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 280 L 120 240 L 220 200 L 320 230 L 420 150 L 520 200 L 620 90 L 740 170 L 840 130 L 960 210 L 1080 170 L 1200 230 L 1200 320 L 0 320 Z" fill="#C08A3B"/>
+    </svg>
+  </div>
+  <div class="hero-mobile-inner">
+    <p class="eyebrow-sm">FORT LEE · SINCE 1998</p>
+    <h1 class="headline-sm">Sa Rit Gol</h1>
+    <div class="ko-wordmark-sm">싸릿골</div>
+    <div class="divider"></div>
+    <p class="body-sm">Authentic Korean soups, hot pots, and house favorites. Made with care, served with heart.</p>
+    <div class="ctas-sm">
+      <a href="#reservations" class="btn-primary-sm">RESERVE A TABLE</a>
+      <a href="#menu" class="btn-secondary-sm">VIEW MENU</a>
+    </div>
+  </div>
+  <div class="hero-photo-band" style={`background-image: url(${HERO_PHOTO_ALT})`}>
+    <div class="signature-tag">
+      <div class="sig-label">SIGNATURE</div>
+      <div class="sig-ko">감자탕전골</div>
+      <div class="sig-ro">Gam Ja Tang Hot Pot</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Desktop hero ── */
+  .hero {
+    position: relative;
+    height: 720px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(23,20,17,0.85) 0%, rgba(23,20,17,0.55) 50%, rgba(23,20,17,0.2) 100%);
+  }
+  .hero-watermark {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 40%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: var(--paper);
+  }
+  .hero-content { max-width: 560px; }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--sesame);
+    margin: 0 0 24px;
+  }
+  .ko-wordmark {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 0.95;
+    margin: 0 0 28px;
+    letter-spacing: -0.02em;
+  }
+  .hero-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: rgba(244, 234, 215, 0.9);
+    max-width: 440px;
+    margin: 0 0 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 15px 28px;
+    background: var(--gochu);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #9C4A3A; }
+  .btn-secondary {
+    padding: 14px 28px;
+    border: 1px solid rgba(244, 234, 215, 0.5);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(244, 234, 215, 0.8); }
+
+  /* ── Mobile hero ── */
+  .hero-mobile { display: none; }
+
+  @media (max-width: 767px) {
+    .hero { display: none; }
+    .hero-mobile {
+      display: block;
+      background: var(--soy);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-mobile-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-mobile-inner {
+      position: relative;
+      padding: 40px 24px 0;
+    }
+    .eyebrow-sm {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--sesame);
+      margin: 0 0 16px;
+    }
+    .headline-sm {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 58px;
+      line-height: 0.96;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .ko-wordmark-sm {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 34px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--sesame);
+      margin: 0 0 18px;
+    }
+    .body-sm {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(244, 234, 215, 0.85);
+      margin: 0 0 24px;
+    }
+    .ctas-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+    .btn-primary-sm {
+      padding: 14px 20px;
+      background: var(--gochu);
+      color: var(--paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-align: center;
+    }
+    .btn-secondary-sm {
+      padding: 13px 20px;
+      border: 1px solid rgba(244, 234, 215, 0.4);
+      color: var(--paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-align: center;
+    }
+    .hero-photo-band {
+      margin-top: 32px;
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .signature-tag {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: var(--paper);
+      color: var(--soy);
+      padding: 10px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+    .sig-label { color: var(--gochu); font-weight: 700; margin-bottom: 1px; }
+    .sig-ko { font-family: 'Noto Serif KR', serif; font-size: 13px; color: var(--ink); letter-spacing: 0; }
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+const hours = [
+  ['Mon – Thu', '11:00 AM – 10:00 PM'],
+  ['Fri – Sat',  '11:00 AM – 10:30 PM'],
+  ['Sunday',     '11:00 AM – 9:30 PM'],
+];
+---
+
+<section id="visit" class="visit">
+  <div class="inner">
+    <!-- Left: info -->
+    <div class="info">
+      <p class="eyebrow">VISIT US</p>
+      <h2>166 Main Street,<br/>Fort Lee, NJ 07024</h2>
+
+      <div class="hours-table">
+        {hours.map(([day, time]) => (
+          <div class="hours-row">
+            <span class="day">{day}</span>
+            <span class="time">{time}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="actions">
+        <a href="tel:+12019441201" class="btn-call">CALL (201) 944-1201</a>
+        <a href="https://maps.google.com/?q=166+Main+St,+Fort+Lee,+NJ+07024" target="_blank" rel="noopener noreferrer" class="btn-directions">GET DIRECTIONS</a>
+      </div>
+    </div>
+
+    <!-- Right: stylized map -->
+    <div class="map-wrap">
+      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="320" fill="#241813"/>
+        <!-- grid -->
+        {[40,80,120,160,200,240,280,320,360].map(x => (
+          <line x1={x} y1="0" x2={x} y2="320" stroke="rgba(244,234,215,0.06)" stroke-width="1"/>
+        ))}
+        {[40,80,120,160,200,240,280].map(y => (
+          <line x1="0" y1={y} x2="400" y2={y} stroke="rgba(244,234,215,0.06)" stroke-width="1"/>
+        ))}
+        <!-- main streets -->
+        <line x1="0" y1="160" x2="400" y2="160" stroke="rgba(244,234,215,0.18)" stroke-width="3"/>
+        <line x1="200" y1="0" x2="200" y2="320" stroke="rgba(244,234,215,0.18)" stroke-width="3"/>
+        <line x1="0" y1="80" x2="400" y2="120" stroke="rgba(244,234,215,0.12)" stroke-width="2"/>
+        <!-- park -->
+        <rect x="60" y="40" width="80" height="60" fill="rgba(65,81,59,0.35)"/>
+        <rect x="240" y="200" width="100" height="80" fill="rgba(244,234,215,0.04)"/>
+        <!-- river -->
+        <path d="M0 280 C 80 270, 160 285, 240 270 S 360 280, 400 270 L 400 320 L 0 320 Z" fill="rgba(58,39,32,0.6)"/>
+        <!-- marker -->
+        <circle cx="200" cy="160" r="22" fill="rgba(182,66,46,0.2)"/>
+        <circle cx="200" cy="160" r="10" fill="#B6422E" stroke="#F4EAD7" stroke-width="2"/>
+        <text x="216" y="155" fill="#F4EAD7" font-family="Inter, sans-serif" font-size="11" font-weight="600">Sa Rit Gol</text>
+        <text x="216" y="170" fill="#C08A3B" font-family="Inter, sans-serif" font-size="9" letter-spacing="1">166 MAIN ST</text>
+        <!-- labels -->
+        <text x="20" y="40"  fill="rgba(244,234,215,0.4)" font-family="Inter, sans-serif" font-size="9" letter-spacing="1">FORT LEE</text>
+        <text x="20" y="170" fill="rgba(244,234,215,0.5)" font-family="Inter, sans-serif" font-size="9" letter-spacing="1">MAIN ST</text>
+        <text x="206" y="20" fill="rgba(244,234,215,0.5)" font-family="Inter, sans-serif" font-size="9" letter-spacing="1">CENTER AVE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 56px;
+  }
+  .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--sesame);
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 24px;
+  }
+  .hours-table {
+    border-top: 1px solid rgba(244, 234, 215, 0.15);
+    padding-top: 20px;
+  }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(244, 234, 215, 0.08);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+  .day { color: rgba(244, 234, 215, 0.7); }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn-call {
+    padding: 12px 20px;
+    background: var(--gochu);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .btn-call:hover { background: #9C4A3A; }
+  .btn-directions {
+    padding: 11px 20px;
+    border: 1px solid rgba(244, 234, 215, 0.3);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    transition: border-color 0.2s;
+  }
+  .btn-directions:hover { border-color: rgba(244, 234, 215, 0.6); }
+
+  .map-wrap {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #241813;
+  }
+
+  @media (max-width: 767px) {
+    .visit { padding: 56px 24px; }
+    .inner { grid-template-columns: 1fr; gap: 24px; }
+    h2 { font-size: 28px; }
+    .map-wrap { order: -1; }
+    .actions { flex-direction: column; }
+    .btn-call, .btn-directions { text-align: center; }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .inner { grid-template-columns: 1fr; }
+    .map-wrap { max-width: 480px; }
+  }
+</style>

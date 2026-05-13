@@ -1,0 +1,93 @@
+---
+---
+
+<section id="story" class="intro">
+  <!-- Mountain watermark -->
+  <div class="watermark" aria-hidden="true">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="none" style="width:100%;height:100%;opacity:0.06" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 280 L 120 240 L 220 200 L 320 230 L 420 150 L 520 200 L 620 90 L 740 170 L 840 130 L 960 210 L 1080 170 L 1200 230 L 1200 320 L 0 320 Z" fill="#3A2720"/>
+      <path d="M0 290 L 100 260 L 240 240 L 360 270 L 480 220 L 600 250 L 720 220 L 840 260 L 980 240 L 1100 270 L 1200 250 L 1200 320 L 0 320 Z" fill="#3A2720" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <div class="inner">
+    <div class="left-col">
+      <p class="eyebrow">OUR STORY</p>
+      <svg width="180" height="20" viewBox="0 0 280 28" fill="none" preserveAspectRatio="none" aria-hidden="true" style="opacity:0.4">
+        <path d="M0 22 C 30 18, 50 6, 70 12 C 84 16, 96 22, 110 18 C 130 12, 150 4, 170 10 C 188 16, 200 22, 218 18 C 238 14, 256 8, 280 14"
+          stroke="#3A2720" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M0 26 C 40 22, 80 16, 120 22 C 160 26, 200 20, 240 24 C 260 26, 270 24, 280 24"
+          stroke="#3A2720" stroke-width="0.8" stroke-linecap="round" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <div class="right-col">
+      <h2>A neighborhood table for family meals, quick lunches, and shared dinners.</h2>
+      <p>
+        Sa Rit Gol has been serving Fort Lee for over twenty-five years. We make the food we grew up with — generous bowls, slow-simmered broths, and shared hot pots — the way our families taught us, without shortcuts.
+      </p>
+      <p>
+        Whether you stop in for a quick bowl of kimchi jjigae on a cold afternoon or gather a table around a steaming gam ja tang hot pot, you'll be looked after.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 120px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .watermark {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gochu);
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.15;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+    color: var(--soy);
+    text-wrap: pretty;
+  }
+  p {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--soy);
+    margin: 0 0 18px;
+    text-wrap: pretty;
+  }
+  p:last-child { margin-bottom: 0; }
+  .ko { font-family: 'Noto Serif KR', serif; }
+
+  @media (max-width: 767px) {
+    .intro { padding: 56px 24px; }
+    .inner { grid-template-columns: 1fr; gap: 0; }
+    .left-col { margin-bottom: 20px; }
+    h2 { font-size: 30px; }
+    p { font-size: 14.5px; }
+  }
+</style>

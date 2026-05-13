@@ -1,0 +1,68 @@
+---
+const cells = [
+  { label: 'Address', value: '166 Main St, Fort Lee NJ' },
+  { label: 'Phone',   value: '(201) 944-1201' },
+  { label: 'Hours',   value: 'Mon–Sun · 11AM – 10PM' },
+  { label: 'Parking', value: 'Street + lot behind' },
+];
+---
+
+<div class="info-bar">
+  <div class="inner desktop">
+    {cells.map(c => (
+      <div class="cell">
+        <span class="label">{c.label}</span>
+        <span class="value">{c.value}</span>
+      </div>
+    ))}
+  </div>
+
+  <!-- Mobile: rating + open status -->
+  <div class="inner mobile">
+    <span>★ 4.4 · 365 reviews</span>
+    <span class="sep">|</span>
+    <span>Open · until 10PM</span>
+  </div>
+</div>
+
+<style>
+  .info-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 56px;
+  }
+  .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+  }
+  .desktop {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--sesame);
+    text-transform: uppercase;
+  }
+  .mobile { display: none; }
+
+  @media (max-width: 767px) {
+    .info-bar { padding: 14px 24px; }
+    .desktop { display: none; }
+    .mobile {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .sep { opacity: 0.6; }
+  }
+</style>

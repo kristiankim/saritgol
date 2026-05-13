@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import InfoBar from '../components/InfoBar.astro';
+import Intro from '../components/Intro.astro';
+import MenuSection from '../components/MenuSection';
+import ReservationForm from '../components/ReservationForm';
+import ReviewsCarousel from '../components/ReviewsCarousel';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <InfoBar />
+    <Intro />
+    <MenuSection client:visible />
+    <ReservationForm client:visible />
+    <ReviewsCarousel client:visible />
+    <Visit />
+  </main>
+  <Footer />
+</Layout>
